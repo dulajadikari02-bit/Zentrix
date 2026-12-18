@@ -42,7 +42,7 @@ export function Navbar() {
         Skip to content
       </a>
       <div className="mx-auto flex h-[68px] w-full max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8">
-        <Logo size="sm" />
+        <Logo size="sm" inline />
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8">
@@ -57,7 +57,9 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <BuyButton size="sm" className="hidden sm:inline-flex" />
+          <span className="hidden sm:inline-flex">
+            <BuyButton size="sm" />
+          </span>
           <button
             ref={toggleRef}
             type="button"

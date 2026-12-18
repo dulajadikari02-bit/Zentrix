@@ -1,4 +1,4 @@
-import { AlertTriangle, Download, Info } from "lucide-react";
+import { AlertTriangle, Info } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { site, telegramUrl } from "@shared/site";
 import { Logo } from "@/components/brand/Logo";
@@ -73,14 +73,6 @@ export default function DocsPage() {
                 </li>
               ))}
             </ul>
-            <a
-              href="/Zentrix-Gold-Pulse-Setup-Guide.pdf"
-              download
-              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-semibold text-text transition hover:border-accent/60 hover:text-accent-hi"
-            >
-              <Download size={17} aria-hidden="true" />
-              Download PDF guide
-            </a>
           </div>
         </Container>
       </header>

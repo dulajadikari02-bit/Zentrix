@@ -53,20 +53,40 @@ export function LogoMark({ size = 40, className }: { size?: number; className?: 
   );
 }
 
+/** One-line wordmark: ZENTRIX and GOLD PULSE side by side (used in the navbar). */
+export function WordmarkInline({ size = "sm", className }: { size?: LogoSize; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-baseline whitespace-nowrap leading-none", sizes[size].word, className)}>
+      <span className="font-logo font-bold text-text" style={{ letterSpacing: "0.04em" }}>
+        ZENTRIX
+      </span>
+      <span
+        className="font-display font-semibold text-mark"
+        style={{ fontSize: "0.62em", letterSpacing: "0.22em", marginLeft: "0.6em" }}
+      >
+        GOLD PULSE
+      </span>
+    </span>
+  );
+}
+
 export function Logo({
   size = "md",
   href = "/",
+  inline = false,
   className,
 }: {
   size?: LogoSize;
   href?: string | null;
+  /** true = ZENTRIX and GOLD PULSE on one line */
+  inline?: boolean;
   className?: string;
 }) {
   const s = sizes[size];
   const content = (
     <span className={cn("inline-flex items-center", s.gap)}>
       <LogoMark size={s.mark} />
-      <Wordmark size={size} />
+      {inline ? <WordmarkInline size={size} /> : <Wordmark size={size} />}
     </span>
   );
   if (href === null) {

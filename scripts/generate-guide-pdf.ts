@@ -1,12 +1,14 @@
 /**
  * Builds the customer setup guide as a PDF (A4, dark Zentrix theme) from the
  * same content as the website's /docs page:
- *   public/Zentrix-Gold-Pulse-Setup-Guide.pdf
+ *   guide/Zentrix-Gold-Pulse-Setup-Guide.pdf
+ * For buyers only (sent on Telegram): it is NOT served by the website and the
+ * guide/ folder is not committed to git.
  *
  *   npm run guide-pdf               (set CHROME_PATH if the browser is not found)
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -14,7 +16,8 @@ import { beforeYouStart, eaInputs, riskLevels, safeInputs, setup01, setup02, set
 import { site } from "../shared/site";
 
 const root = process.cwd();
-const OUT = path.join(root, "public", "Zentrix-Gold-Pulse-Setup-Guide.pdf");
+mkdirSync(path.join(root, "guide"), { recursive: true });
+const OUT = path.join(root, "guide", "Zentrix-Gold-Pulse-Setup-Guide.pdf");
 
 const browser = [
   process.env.CHROME_PATH,

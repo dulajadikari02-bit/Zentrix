@@ -7,6 +7,8 @@ dist/
 .DS_Store
 # EA source/build: contains license details, never publish
 ea/
+# buyer-only PDF setup guide (npm run guide-pdf), sent on Telegram, never public
+guide/
 # zipped copy of brand-kit/ (rebuild with npm run brand-kit)
 brand-kit.zip
 .vscode/*
