@@ -1,4 +1,4 @@
-import { ArrowRight, Ban, CalendarX, Check, ExternalLink, ListOrdered, LogOut, Newspaper, Repeat2, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
+import { ArrowRight, Ban, CalendarX, Check, ListOrdered, LogOut, Newspaper, Repeat2, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { formatPrice, site } from "@shared/site";
@@ -319,42 +319,8 @@ export function Pricing() {
         <p className="mx-auto mt-10 max-w-2xl text-center text-[14px] text-text-3">
           The license is locked to one real MT5 account number. Demo accounts are unlimited.
         </p>
-
-        <Results />
       </Container>
     </Section>
-  );
-}
-
-/** Verified results only (site.verifiedResults). No invented numbers. */
-function Results() {
-  const results = site.verifiedResults;
-  return (
-    <div className="mx-auto mt-14 max-w-2xl border-t border-line pt-10 text-center">
-      <p className="label-caps text-text-3">Performance</p>
-      {results.length === 0 ? (
-        <p className="mt-3 text-[15px] text-text-2">
-          <span className="font-semibold text-text">Verified live results coming soon.</span> We only publish
-          third-party verified results (e.g. Myfxbook / FXBlue).
-        </p>
-      ) : (
-        <ul className="mt-4 space-y-3">
-          {results.map((r) => (
-            <li key={r.url} className="text-[15px] text-text-2">
-              <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-hi">
-                {r.label} <ExternalLink size={14} aria-hidden="true" />
-              </a>
-              {r.type === "backtest" && (
-                <span className="block text-[13px] text-warn">
-                  Hypothetical / simulated. Past or simulated performance does not guarantee future results.
-                </span>
-              )}
-              {r.note && <span className="block text-[13px] text-text-3">{r.note}</span>}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }
 

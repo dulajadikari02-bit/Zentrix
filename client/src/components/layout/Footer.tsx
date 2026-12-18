@@ -1,6 +1,5 @@
-import { Mail } from "lucide-react";
 import { Link } from "react-router";
-import { emailUrl, site, telegramUrl } from "@shared/site";
+import { site, telegramUrl } from "@shared/site";
 import { TelegramIcon } from "@/components/brand/icons";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/layout";
@@ -42,13 +41,6 @@ export function Footer() {
               className="grid size-11 place-items-center rounded-full border border-line text-text-2 transition hover:border-accent/60 hover:text-accent-hi"
             >
               <TelegramIcon size={18} />
-            </a>
-            <a
-              href={emailUrl()}
-              aria-label="Email"
-              className="grid size-11 place-items-center rounded-full border border-line text-text-2 transition hover:border-accent/60 hover:text-accent-hi"
-            >
-              <Mail size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
