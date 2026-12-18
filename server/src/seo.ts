@@ -33,7 +33,7 @@ function productJsonLd(): string {
       "MetaTrader 5 Expert Advisor for XAUUSD (gold) with two engines — Unlimited and Low Risk — and an on-chart dashboard.",
     brand: { "@type": "Brand", name: site.brand.name },
     category: "Trading software",
-    image: `${env.siteUrl}/og.png`,
+    image: `${env.siteUrl}/og.png?v=${site.brand.version}`,
     url: env.siteUrl,
     ...(plan.price !== null
       ? {
@@ -56,7 +56,7 @@ export function headTags(pathname: string): string {
   const path = clean(pathname);
   const meta = metaFor(path);
   const url = `${env.siteUrl}${path}`;
-  const image = `${env.siteUrl}/og.png`;
+  const image = `${env.siteUrl}/og.png?v=${site.brand.version}`;
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,

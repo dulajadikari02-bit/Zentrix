@@ -170,8 +170,8 @@ export function RiskControls() {
 /* ───────── Dashboard (rendered previews) ───────── */
 
 const DASH_VIEWS = [
-  { key: "home", label: "HOME", src: "/brand/dashboard-home.png", alt: "Zentrix Gold Pulse on-chart dashboard, HOME page" },
-  { key: "market", label: "MARKET", src: "/brand/dashboard-market.png", alt: "Zentrix Gold Pulse on-chart dashboard, MARKET scanner page" },
+  { key: "home", label: "HOME", src: `/brand/dashboard-home.png?v=${site.brand.version}`, alt: "Zentrix Gold Pulse on-chart dashboard, HOME page" },
+  { key: "market", label: "MARKET", src: `/brand/dashboard-market.png?v=${site.brand.version}`, alt:"Zentrix Gold Pulse on-chart dashboard, MARKET scanner page" },
 ] as const;
 
 export function Dashboard() {
