@@ -23,7 +23,7 @@ export function InfinityIcon({ size = 20, strokeWidth = 2.2, ...props }: IconPro
   );
 }
 
-/** Shield icon for SAFE MODE. */
+/** Shield icon for LOW RISK. */
 export function ShieldIcon({ size = 20, strokeWidth = 2, filled = false, ...props }: IconProps & { filled?: boolean }) {
   return (
     <svg

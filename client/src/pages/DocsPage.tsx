@@ -24,9 +24,9 @@ const TOC = [
   { id: "setup-01", label: "01 · Copy & paste" },
   { id: "setup-02", label: "02 · Activate" },
   { id: "setup-03", label: "03 · Setup" },
-  { id: "risk-settings", label: "Risk settings" },
+  { id: "risk-settings", label: "Unlimited settings" },
   { id: "ea-inputs", label: "EA inputs" },
-  { id: "safe-mode-inputs", label: "Safe Mode inputs" },
+  { id: "low-risk-inputs", label: "Low Risk inputs" },
   { id: "troubleshooting", label: "Troubleshooting" },
 ];
 const TOC_IDS = TOC.map((t) => t.id);
@@ -118,17 +118,17 @@ export default function DocsPage() {
           <SetupSection id="setup-02" n="02" title={`Activate Zentrix ${site.brand.version} EA`} steps={setup02} />
           <SetupSection id="setup-03" n="03" title="Setup" steps={setup03}>
             <Note>
-              The EA starts in <strong className="text-safe">Safe Mode</strong> (Start Engine). Trading Mode, Open Distance, Take
-              Profit and the risk settings below are used by <strong className="text-unlimited">Unlimited Mode</strong>. Switch
-              engines any time on the on-chart dashboard (click twice to confirm).
+              The EA starts in <strong className="text-safe">Low Risk</strong> (Start Engine). Trading Mode, Open Distance, Take
+              Profit and the settings below are used by <strong className="text-unlimited">Unlimited</strong>. Switch engines any
+              time on the on-chart dashboard (click twice to confirm).
             </Note>
           </SetupSection>
 
           <section id="risk-settings" aria-labelledby="risk-h" className="scroll-mt-24">
             <h2 id="risk-h" className="text-[28px] sm:text-[32px]">
-              Risk settings
+              Unlimited settings
             </h2>
-            <p className="mt-2">Set Open Distance and Take Profit for the risk level you want.</p>
+            <p className="mt-2">Set Open Distance and Take Profit for the pace you want.</p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
               {riskLevels.map((r) => (
                 <li
@@ -154,8 +154,8 @@ export default function DocsPage() {
               ))}
             </ul>
             <Warn>
-              These levels are for Unlimited Mode, which can hold many positions at once and is high risk at every level.
-              A wider Open Distance means fewer positions.
+              These levels are for Unlimited, which can hold many positions at once and needs a large margin. A wider Open
+              Distance means fewer positions.
             </Warn>
           </section>
 
@@ -166,9 +166,9 @@ export default function DocsPage() {
             <InputsTable rows={eaInputs} />
           </section>
 
-          <section id="safe-mode-inputs" aria-labelledby="safe-h" className="scroll-mt-24">
+          <section id="low-risk-inputs" aria-labelledby="safe-h" className="scroll-mt-24">
             <h2 id="safe-h" className="text-[28px] sm:text-[32px]">
-              Safe Mode inputs
+              Low Risk inputs
             </h2>
             <p className="mt-2">Leave these as they are unless our admin tells you otherwise.</p>
             <InputsTable rows={safeInputs} />

@@ -32,12 +32,12 @@ export default function RiskDisclaimerPage() {
         <ul>
           <li>No trading system can avoid losses. Every engine and every setting can lose trades and lose money.</li>
           <li>
-            <strong>Safe Mode reduces risk; it does not remove it.</strong> Filters, stop losses and daily limits can
+            <strong>Low Risk reduces risk; it does not remove it.</strong> Filters, stop losses and daily limits can
             reduce losses, but cannot prevent them.
           </li>
           <li>
-            <strong>Unlimited Mode is high risk.</strong> It can hold many positions at once, which can lead to large
-            drawdowns and margin calls.
+            <strong>Unlimited can hold many positions at once,</strong> which can lead to large drawdowns and margin
+            calls.
           </li>
           <li>
             Past performance, backtests and simulated results do not guarantee future results. Backtests are hypothetical

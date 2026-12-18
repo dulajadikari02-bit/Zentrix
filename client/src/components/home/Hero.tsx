@@ -56,9 +56,9 @@ export function Hero() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-text-2 sm:text-[18px]">
-            An aggressive <span className="font-semibold text-unlimited">Unlimited</span> mode and a filtered,
-            risk-first <span className="font-semibold text-safe">Safe Mode</span> — switched live from a pro
-            on-chart dashboard.
+            A fast <span className="font-semibold text-unlimited">Unlimited</span> mode and a filtered{" "}
+            <span className="font-semibold text-safe">Low Risk</span> mode — switched live from a pro on-chart
+            dashboard.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <BuyButton className="w-full sm:w-auto" />

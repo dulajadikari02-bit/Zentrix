@@ -8,7 +8,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { BuyButton } from "@/components/ui/BuyButton";
 import { Badge, Container, Section, SectionHeading } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/Reveal";
-import { safeConditions } from "@/data/safe-conditions";
+import { directionVotes, safeConditions } from "@/data/safe-conditions";
 import { cn } from "@/lib/cn";
 
 /* ───────── Two engines ───────── */
@@ -18,7 +18,7 @@ const ENGINES = [
     key: "unlimited",
     name: "Unlimited",
     Icon: InfinityIcon,
-    badge: <Badge tone="warn">High risk</Badge>,
+    badge: <Badge tone="unlimited">Fast</Badge>,
     line: "The original fast logic.",
     points: [
       "Trades with the daily-open bias — buys above it, sells below. Dual Mode trades both sides.",
@@ -29,13 +29,13 @@ const ENGINES = [
   },
   {
     key: "safe",
-    name: "Safe Mode",
+    name: "Low Risk",
     Icon: ShieldIcon,
-    badge: <Badge tone="safe">Risk-first</Badge>,
-    line: "Filtered. One trade at a time.",
+    badge: <Badge tone="safe">Filtered</Badge>,
+    line: "Reads the market, then picks a side.",
     points: [
-      "Decides only on closed M15 candles, with the H1 trend as a filter.",
-      "One position at a time — no stacking, no grid. All 9 checks must agree.",
+      "Checks every closed M15 candle. Five market reads vote buy or sell — it needs a clear majority.",
+      "Opens when the setup scores 7 of 9. Up to 2 positions in the same direction, never a grid.",
       "Stop loss 1.6 × ATR, take profit 1.8R, size from 1% risk per trade.",
       "Break-even at 1R with a 50% partial close, then ATR trailing from 1.3R.",
     ],
@@ -78,29 +78,44 @@ export function Engines() {
           })}
         </div>
         <p className="mt-6 text-[14px] text-text-3">
-          Unlimited can hold many positions and needs large margin. Safe Mode reduces risk; it does not remove it.
+          Unlimited can hold many positions and needs large margin. Low Risk reduces risk; it does not remove it.
         </p>
       </Container>
     </Section>
   );
 }
 
-/* ───────── Safe Mode: 9 checks ───────── */
+/* ───────── Low Risk: direction vote + 9 checks ───────── */
 
 export function SafeMode() {
   return (
-    <Section id="safe-mode" labelledBy="safe-title">
+    <Section id="low-risk" labelledBy="safe-title">
       <Container>
         <SectionHeading
           id="safe-title"
-          eyebrow="How Safe Mode decides"
-          title="Nine checks before every trade."
-          intro="On every closed M15 candle, Safe Mode runs nine checks. If even one disagrees, it waits."
+          eyebrow="How Low Risk decides"
+          title="Reads the move. Then scores the setup."
+          intro="On every closed M15 candle, five market reads vote on the direction. With a clear majority, nine checks score the setup."
         />
-        <ol className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 rounded-3xl border border-line p-7 sm:p-9">
+          <p className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-text-3">Step 1 · Buy or sell?</p>
+          <ul className="mt-5 flex flex-wrap gap-2.5">
+            {directionVotes.map((v) => (
+              <li key={v} className="rounded-full border border-line px-4 py-2 text-[14px] text-text-2">
+                {v}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[15px] text-text-2">Most reads must point the same way. If they are split, it waits.</p>
+        </div>
+        <p className="mt-12 font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-text-3">Step 2 · Score the setup</p>
+        <ol className="mt-4 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {safeConditions.map((c, i) => (
             <Reveal as="li" key={c.label} delay={(i % 3) * 60} className="border-t border-line py-6">
-              <span className="font-display text-[14px] font-semibold text-accent tabular">{String(i + 1).padStart(2, "0")}</span>
+              <div className="flex items-center gap-3">
+                <span className="font-display text-[14px] font-semibold text-accent tabular">{String(i + 1).padStart(2, "0")}</span>
+                {c.required && <span className="text-[13px] font-medium text-safe">Required</span>}
+              </div>
               <h3 className="mt-2 text-[18px]">{c.label}</h3>
               <p className="mt-1.5 text-[15px] leading-relaxed text-text-2">{c.explain}</p>
             </Reveal>
@@ -108,11 +123,11 @@ export function SafeMode() {
         </ol>
         <div className="mt-10 flex flex-col gap-3 rounded-3xl border border-safe/25 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
           <p className="font-display text-[24px] font-semibold text-text sm:text-[28px]">
-            All 9 agree <span className="text-safe">→ one trade.</span>
+            7 of 9 <span className="text-safe">→ trade.</span>
           </p>
           <p className="max-w-md text-[15px] text-text-2">
-            Plus a Friday guard (no new trades after 18:00 GMT) and a &ldquo;never chase&rdquo; rule: if price runs more
-            than half an ATR from the signal candle, the trade is skipped.
+            Up to 2 positions, always in the same direction. Plus a Friday guard (no new trades after 18:00 GMT) and a
+            &ldquo;never chase&rdquo; rule: if price runs more than half an ATR from the signal candle, the trade is skipped.
           </p>
         </div>
       </Container>
@@ -125,10 +140,10 @@ export function SafeMode() {
 const RISK: { Icon: LucideIcon; title: string; text: string }[] = [
   { Icon: ShieldCheck, title: "Break-even + 50% partial", text: "At 1R the stop moves to break-even (+0.1R) and half closes." },
   { Icon: TrendingUp, title: "ATR trailing", text: "From 1.3R the stop trails at 1.2 × ATR." },
-  { Icon: LogOut, title: "Smart exit", text: "Closes an unprotected trade early if the trend breaks." },
+  { Icon: LogOut, title: "Smart exit", text: "Closes an unprotected trade early if the market turns against it." },
   { Icon: Ban, title: "Daily loss limit", text: "Stops for the day at −3% (closed + floating)." },
-  { Icon: Repeat2, title: "Loss-streak stop", text: "Two losses in a row end the day." },
-  { Icon: ListOrdered, title: "Max 4 trades / day", text: "With a 30-minute cooldown between trades." },
+  { Icon: Repeat2, title: "Loss-streak stop", text: "Three losses in a row end the day." },
+  { Icon: ListOrdered, title: "Max 8 trades / day", text: "With a 15-minute gap between trades." },
   { Icon: Newspaper, title: "News pause", text: "No new trades around high-impact USD news." },
   { Icon: CalendarX, title: "Friday guard", text: "No new trades after 18:00 GMT on Friday." },
 ];
@@ -137,7 +152,7 @@ export function RiskControls() {
   return (
     <Section id="risk" labelledBy="risk-title">
       <Container>
-        <SectionHeading id="risk-title" eyebrow="Risk built in" title="Every Safe Mode trade is managed." />
+        <SectionHeading id="risk-title" eyebrow="Risk built in" title="Every Low Risk trade is managed." />
         <ul className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {RISK.map(({ Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={(i % 4) * 60}>

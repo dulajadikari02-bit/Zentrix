@@ -30,7 +30,7 @@ function productJsonLd(): string {
     "@type": "Product",
     name: site.brand.name,
     description:
-      "MetaTrader 5 Expert Advisor for XAUUSD (gold) with two engines — Unlimited and Safe Mode — and an on-chart dashboard.",
+      "MetaTrader 5 Expert Advisor for XAUUSD (gold) with two engines — Unlimited and Low Risk — and an on-chart dashboard.",
     brand: { "@type": "Brand", name: site.brand.name },
     category: "Trading software",
     image: `${env.siteUrl}/og.png`,

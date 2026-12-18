@@ -66,7 +66,7 @@ export const site: SiteConfig = {
   brand: {
     name: "Zentrix Gold Pulse",
     tagline: "Precision gold trading. Two engines. One switch.",
-    version: "2.1",
+    version: "2.2",
     telegram: "Zentrix_Suppoter",
     telegramChannel: "", // TODO: your channel link, e.g. "https://t.me/zentrix_gold_pulse"
     supportEmail: "support@example.com", // TODO: your support email
@@ -81,8 +81,8 @@ export const site: SiteConfig = {
     accounts: 1,
     features: [
       "1 real MT5 account + unlimited demo accounts",
-      "Unlimited and Safe Mode engines",
-      "On-chart dashboard v2.1",
+      "Unlimited and Low Risk engines",
+      "On-chart dashboard v2.2",
       "Installation guide and inputs reference",
       "Support on Telegram",
     ],
@@ -116,11 +116,11 @@ export const site: SiteConfig = {
     },
     {
       q: "Which engine should I start with?",
-      a: "The EA starts in Safe Mode by default: filtered entries, one trade at a time and daily loss guards. Unlimited Mode is the original fast logic that can hold many positions and is high risk. Test both on a demo account first.",
+      a: "The EA starts in Low Risk by default: it reads the market on every M15 candle, picks buy or sell, sizes each trade from 1% risk and stops for the day at the loss limits. Unlimited is the original fast logic that can hold many positions and needs a large margin. Test both on a demo account first.",
     },
     {
       q: "Which broker works?",
-      a: "Any MetaTrader 5 broker that offers gold as XAUUSD. Spreads matter: Safe Mode skips entries when the spread is above 12% of ATR, so a low-spread account helps.",
+      a: "Any MetaTrader 5 broker that offers gold as XAUUSD. Spreads matter: Low Risk skips entries when the spread is above 12% of ATR, so a low-spread account helps.",
     },
     {
       q: "Do I need a VPS?",
@@ -128,15 +128,19 @@ export const site: SiteConfig = {
     },
     {
       q: "Can I switch modes anytime?",
-      a: "Yes. Switch between Unlimited and Safe Mode live from the on-chart dashboard (click twice to confirm). Each mode uses its own magic number, and open trades of the other mode keep their stop loss and take profit.",
+      a: "Yes. Switch between Unlimited and Low Risk live from the on-chart dashboard (click twice to confirm). Each mode uses its own magic number, and open trades of the other mode keep their stop loss and take profit.",
     },
     {
-      q: "Does Safe Mode guarantee profits?",
-      a: "No. Safe Mode reduces risk with filters, one position at a time, a stop loss on every trade and daily loss limits, but it can still lose trades and lose money. Test on demo first and only trade money you can afford to lose.",
+      q: "Does Low Risk guarantee profits?",
+      a: "No. Low Risk reduces risk with filters, a stop loss on every trade, 1% risk per trade and daily loss limits, but it can still lose trades and lose money. Test on demo first and only trade money you can afford to lose.",
+    },
+    {
+      q: "How often does Low Risk trade?",
+      a: "It checks every closed M15 candle and opens a trade whenever most market reads agree on a direction and the setup scores 7 of 9 — up to 8 trades a day and 2 open at once. Quiet or choppy markets, news, the 20–22 GMT rollover and the daily loss guards can mean no trades for a while.",
     },
     {
       q: "What is the minimum balance?",
-      a: "There is no fixed minimum. Safe Mode sizes lots from 1% risk per trade, so on a small account the lot can fall below your broker's minimum (the dashboard shows \"MIN LOT > RISK\"). Then raise the risk % or use a fixed lot. Unlimited Mode can hold many positions and needs much more margin.",
+      a: "There is no fixed minimum. Low Risk sizes lots from 1% risk per trade. On a small account it uses your broker's minimum lot if that risks no more than 3% of the balance; below that the dashboard shows \"MIN LOT > RISK\" and you can set a fixed lot instead. Unlimited can hold many positions and needs much more margin.",
     },
     {
       q: "Can I backtest it?",

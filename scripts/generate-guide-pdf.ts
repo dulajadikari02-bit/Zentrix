@@ -132,12 +132,12 @@ ${steps(
   "03",
   "Setup",
   setup03,
-  `<div class="note">The EA starts in <b class="s">Safe Mode</b> (Start Engine). Trading Mode, Open Distance, Take Profit and the risk settings below are used by <b class="u">Unlimited Mode</b>. Switch engines any time on the on-chart dashboard (click twice to confirm).</div>`,
+  `<div class="note">The EA starts in <b class="s">Low Risk</b> (Start Engine). Trading Mode, Open Distance, Take Profit and the settings below are used by <b class="u">Unlimited</b>. Switch engines any time on the on-chart dashboard (click twice to confirm).</div>`,
 )}
 
 <section class="block">
-  <h2>Risk settings</h2>
-  <p class="sub">Set Open Distance and Take Profit for the risk level you want.</p>
+  <h2>Unlimited settings</h2>
+  <p class="sub">Set Open Distance and Take Profit for the pace you want.</p>
   <div class="levels">${riskLevels
     .map(
       (r) =>
@@ -148,7 +148,7 @@ ${steps(
 </section>
 
 <section class="block"><h2>EA inputs</h2>${table(eaInputs)}</section>
-<section class="block"><h2>Safe Mode inputs</h2><p class="sub">Leave these as they are unless our admin tells you otherwise.</p>${table(safeInputs)}</section>
+<section class="block"><h2>Low Risk inputs</h2><p class="sub">Leave these as they are unless our admin tells you otherwise.</p>${table(safeInputs)}</section>
 
 <section class="block"><h2>Troubleshooting</h2>
   ${troubleshooting.map(([p, f]) => `<div class="tr"><h3>${esc(p)}</h3><p>${esc(f)}</p></div>`).join("")}

@@ -15,7 +15,7 @@ export const pages: Record<string, PageMeta> = {
   "/": {
     title: `${brand} — MT5 Gold Trading EA (XAUUSD)`,
     description:
-      "An MT5 Expert Advisor for XAUUSD with an aggressive Unlimited mode and a filtered, risk-first Safe Mode. One lifetime license.",
+      "An MT5 Expert Advisor for XAUUSD with a fast Unlimited mode and a filtered Low Risk mode. One lifetime license.",
   },
   "/docs": {
     title: `Setup guide — ${brand}`,

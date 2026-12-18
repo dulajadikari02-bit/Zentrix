@@ -9,7 +9,7 @@ One product, one **Lifetime** license (1 real MT5 account), bought directly on *
 
 ```
 client/src/
-  components/home/     Hero (banner) + Sections (Engines, Safe Mode, Risk, Dashboard, Pricing, FAQ, CTA)
+  components/home/     Hero (banner) + Sections (Engines, Low Risk, Risk, Dashboard, Pricing, FAQ, CTA)
   components/brand/    Logo, PulseLine, icons
   components/ui/       Button, BuyButton (Telegram), Accordion, RiskLine, Reveal, layout
   components/layout/   Navbar, Footer, Layout

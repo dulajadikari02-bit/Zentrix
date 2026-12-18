@@ -6,7 +6,7 @@ import { BuyButton } from "@/components/ui/BuyButton";
 
 const NAV_LINKS = [
   { to: "/#engines", label: "Engines" },
-  { to: "/#safe-mode", label: "Safe Mode" },
+  { to: "/#low-risk", label: "Low Risk" },
   { to: "/#pricing", label: "Pricing" },
   { to: "/#faq", label: "FAQ" },
   { to: "/docs", label: "Setup guide" },

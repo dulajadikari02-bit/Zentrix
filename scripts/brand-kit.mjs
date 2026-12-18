@@ -165,8 +165,8 @@ function png(svg, w, h, out) {
 function measure() {
   const items = {
     zentrix: ["logo", 700, 80, 3.2, "ZENTRIX"],
-    chipU: ["head", 600, 20, 2.4, "UNLIMITED MODE"],
-    chipS: ["head", 600, 20, 2.4, "SAFE MODE"],
+    chipU: ["head", 600, 20, 2.4, "UNLIMITED"],
+    chipS: ["head", 600, 20, 2.4, "LOW RISK"],
   };
   const texts = Object.entries(items)
     .map(([id, [f, w, s, ls, t]]) => `<text id="${id}" x="0" y="120" font-family="${ff(f)}" font-weight="${w}" font-size="${s}" letter-spacing="${ls}">${t}</text>`)
@@ -280,8 +280,8 @@ for (const [name, v] of [
   const wU = 24 + 22 + 12 + M.chipU + 26;
   const wS = 24 + 22 + 12 + M.chipS + 26;
   const cx0 = (W - (wU + 16 + wS)) / 2;
-  const cU = chip(cx0, "UNLIMITED MODE", M.chipU, C.unlimited, GLYPHS.unlimited);
-  const cS = chip(cx0 + wU + 16, "SAFE MODE", M.chipS, C.safe, GLYPHS["safe-mode"]);
+  const cU = chip(cx0, "UNLIMITED", M.chipU, C.unlimited, GLYPHS.unlimited);
+  const cS = chip(cx0 + wU + 16, "LOW RISK", M.chipS, C.safe, GLYPHS["safe-mode"]);
 
   const pMid = 626;
   const pAmp = 26;

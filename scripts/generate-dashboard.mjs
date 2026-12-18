@@ -3,7 +3,7 @@
  *   public/brand/dashboard-home.png    (HOME page)
  *   public/brand/dashboard-market.png  (MARKET page)
  *
- * An HTML recreation of the EA dashboard v2.1 in the current brand (azure logo
+ * An HTML recreation of the EA dashboard v2.2 in the current brand (azure logo
  * coin, Unbounded / Space Grotesk / Manrope), with clearly fake demo values.
  * Rendered at 2× (1248×1080) with the headless Chrome / Edge on this machine.
  *
@@ -155,9 +155,9 @@ function shell(active, content, { guards = true } = {}) {
 
  <div class="switch">
   <div class="u">${I.inf}<span class="lbl">UNLIMITED</span></div>
-  <div class="s">${I.shield}<span class="lbl">SAFE MODE</span></div>
+  <div class="s">${I.shield}<span class="lbl">LOW RISK</span></div>
  </div>
- <div class="caption">Safe: M15 signals · Risk 1.0% · R:R 1.8</div>
+ <div class="caption">Low Risk: M15 signals · Risk 1.0% · R:R 1.8</div>
 
  <div class="ticker">
   <span class="dot" style="left:14px;top:21px;background:#3FE08B"></span>
@@ -182,7 +182,7 @@ function shell(active, content, { guards = true } = {}) {
 
  ${content}
 
- ${guards ? `<div class="foot" style="top:461px;font-size:8.6px;font-weight:600;color:#CBD1DC">Safe guards · Trades 1/4 · Loss streak 0/2 · Day <span class="green">+0.81%</span> / −3.0%</div>` : ""}
+ ${guards ? `<div class="foot" style="top:461px;font-size:8.6px;font-weight:600;color:#CBD1DC">Low Risk guards · Trades 1/8 · Loss streak 0/3 · Day <span class="green">+0.81%</span> / −3.0%</div>` : ""}
  <div class="foot cap" style="top:496px;font-size:7px;letter-spacing:.18em;color:#98A0AF">Zentrix Gold Pulse · Precision · Discipline · Consistency</div>
 </div>
 </body></html>`;
@@ -209,7 +209,7 @@ const home = shell(
  </div>
  ${small(92, 258, "Balance", "$10,398.15", "FREE $9,870.00")}
  ${small(344, 258, "Floating P/L", '<span class="green">+$84.20</span>', "+0.81% BAL")}
- ${small(92, 328, "Open trades", "1", "UNL 0 · SAFE 1")}
+ ${small(92, 328, "Open trades", "1", "UNL 0 · LOW 1")}
  ${small(
    344,
    328,
@@ -241,7 +241,7 @@ const SCAN = [
   ["Daily Bias", "ABOVE OPEN", "green", true],
   ["Trend Strength", "ADX 27.4", "", true],
   ["Momentum", "RSI 58.6", "", true],
-  ["Pullback Entry", "WAITING", "muted", false],
+  ["Entry Candle", "WAITING", "muted", false],
   ["Volatility", "NORMAL 1.08x", "", true],
   ["Spread", "24 pts", "", true],
   ["Session", "LONDON / NY", "teal", true],
@@ -280,8 +280,8 @@ const market = shell(
 
   <span class="abs lbl" style="left:322px;top:146px;width:158px;height:26px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:8.4px">BUY BIAS · WAITING</span>
 
-  ${guardRow(195, "Trades today", "1 / 4")}
-  ${guardRow(225, "Loss streak", "0 / 2")}
+  ${guardRow(195, "Trades today", "1 / 8")}
+  ${guardRow(225, "Loss streak", "0 / 3")}
   ${guardRow(255, "Day P/L", "+0.81% / −3%", "green")}
  </div>`,
   { guards: false },

@@ -73,7 +73,7 @@ body{font-family:Manrope,sans-serif;color:#F4F6FA;position:relative;
 <div class="wrap">
  <div class="brand">${logo}<div class="word"><span class="z">ZENTRIX</span><span class="g">GOLD PULSE</span></div></div>
  <div class="h">Precision gold trading. Two engines. One switch.</div>
- <div class="s">MT5 Expert Advisor · XAUUSD · Unlimited &amp; Safe Mode</div>
+ <div class="s">MT5 Expert Advisor · XAUUSD · Unlimited &amp; Low Risk</div>
 </div>
 <svg class="pulse" width="${W}" height="100" viewBox="0 0 ${W} 100">
  <defs><linearGradient id="pg" x1="0" x2="${headX}" y1="0" y2="0" gradientUnits="userSpaceOnUse">
