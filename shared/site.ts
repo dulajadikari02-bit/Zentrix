@@ -102,8 +102,8 @@ export const site: SiteConfig = {
   testimonials: [],
   features: { testimonials: false },
 
-  riskLine:
-    "Trading gold and forex carries a high risk of loss. The EA is software, not financial advice. Test on demo first.",
+  /** One short risk sentence, shown only at the end of the site (footer) and of the PDF guide. */
+  riskLine: "Trading always carries risk.",
 
   faq: [
     {

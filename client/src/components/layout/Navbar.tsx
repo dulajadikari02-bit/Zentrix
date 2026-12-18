@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Logo } from "@/components/brand/Logo";
 import { BuyButton } from "@/components/ui/BuyButton";
-import { RiskLine } from "@/components/ui/RiskLine";
 
 const NAV_LINKS = [
   { to: "/#engines", label: "Engines" },
@@ -86,7 +85,6 @@ export function Navbar() {
               ))}
             </ul>
             <BuyButton className="mt-4 w-full" />
-            <RiskLine className="mt-3" />
           </nav>
         </div>
       )}

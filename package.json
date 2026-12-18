@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "og": "node scripts/generate-og.mjs",
     "dashboard": "node scripts/generate-dashboard.mjs",
+    "guide-pdf": "tsx scripts/generate-guide-pdf.ts",
     "brand-kit": "node scripts/brand-kit.mjs"
   },
   "dependencies": {

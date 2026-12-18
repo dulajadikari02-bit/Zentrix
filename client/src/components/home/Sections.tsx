@@ -8,7 +8,6 @@ import { Accordion } from "@/components/ui/Accordion";
 import { BuyButton } from "@/components/ui/BuyButton";
 import { Badge, Container, Section, SectionHeading } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/Reveal";
-import { RiskLine } from "@/components/ui/RiskLine";
 import { safeConditions } from "@/data/safe-conditions";
 import { cn } from "@/lib/cn";
 
@@ -306,7 +305,6 @@ export function Pricing() {
               ))}
             </ul>
             <BuyButton className="relative mt-9 w-full" />
-            <RiskLine className="relative mt-4" />
           </div>
         </Reveal>
 
@@ -415,7 +413,6 @@ export function FinalCta() {
           {site.plan.name} license{formatPrice(site.plan) ? ` · ${formatPrice(site.plan)} one-time` : ""} · 1 real MT5 account.
         </p>
         <BuyButton className="mt-9" />
-        <RiskLine center className="mx-auto mt-5 max-w-md" />
       </Container>
     </section>
   );

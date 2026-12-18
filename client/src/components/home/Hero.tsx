@@ -5,7 +5,6 @@ import { PulseLine } from "@/components/brand/PulseLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { BuyButton } from "@/components/ui/BuyButton";
 import { Container } from "@/components/ui/layout";
-import { RiskLine } from "@/components/ui/RiskLine";
 
 const FACTS = ["MT5", "XAUUSD", "M15 / H1", "VPS-ready", "Live mode switch"];
 
@@ -67,7 +66,6 @@ export function Hero() {
               How it works <ArrowDown size={17} aria-hidden="true" />
             </ButtonLink>
           </div>
-          <RiskLine center className="mx-auto mt-5 max-w-md" />
         </Container>
       </div>
 

@@ -1,4 +1,4 @@
-import { AlertTriangle, Info } from "lucide-react";
+import { AlertTriangle, Download, Info } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { site, telegramUrl } from "@shared/site";
 import { Logo } from "@/components/brand/Logo";
@@ -73,6 +73,14 @@ export default function DocsPage() {
                 </li>
               ))}
             </ul>
+            <a
+              href="/Zentrix-Gold-Pulse-Setup-Guide.pdf"
+              download
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-semibold text-text transition hover:border-accent/60 hover:text-accent-hi"
+            >
+              <Download size={17} aria-hidden="true" />
+              Download PDF guide
+            </a>
           </div>
         </Container>
       </header>
@@ -189,13 +197,6 @@ export default function DocsPage() {
           </section>
 
           <footer className="space-y-5 border-t border-line pt-8">
-            <p className="flex gap-3 text-[15px] text-text-3">
-              <AlertTriangle size={18} className="mt-[3px] shrink-0 text-warn" aria-hidden="true" />
-              <span>
-                Trading gold on margin carries a high level of risk. Test on a demo account first and only trade with money
-                you can afford to lose. Need help? Message {handle} on Telegram.
-              </span>
-            </p>
             <p className="rounded-2xl border border-line bg-surface/60 px-5 py-4 text-[15px]">
               <strong className="text-text">Support:</strong>{" "}
               <a href={telegramUrl()} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-hi">

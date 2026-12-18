@@ -53,13 +53,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-3 border-t border-line pt-8 text-[13px] leading-relaxed text-text-3">
-          <p>
-            <span className="font-semibold text-text-2">Risk warning:</span> trading leveraged products such as gold
-            (XAUUSD), forex and CFDs carries a high risk of losing money. {site.brand.name} is trading software, not
-            financial advice. You are responsible for your settings, broker and capital. Past or simulated performance
-            does not guarantee future results. Test on a demo account first.
-          </p>
+        <div className="mt-12 space-y-2 border-t border-line pt-8 text-[13px] leading-relaxed text-text-3">
+          <p>{site.riskLine}</p>
           <p>
             © {YEAR} {site.brand.name}. MetaTrader 5 is a trademark of its owner; we are not affiliated with MetaQuotes.
           </p>

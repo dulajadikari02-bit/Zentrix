@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { formatPrice, site } from "@shared/site";
 import { LogoMark } from "@/components/brand/Logo";
 import { Badge, Container, PageHeader } from "@/components/ui/layout";
-import { RiskLine } from "@/components/ui/RiskLine";
 import { TelegramBuyButton } from "@/components/ui/TelegramBuyButton";
 
 const STEPS = [
@@ -112,7 +111,6 @@ export default function CheckoutPage() {
             </p>
           </div>
 
-          <RiskLine />
         </section>
       </Container>
     </>
